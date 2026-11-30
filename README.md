@@ -1,17 +1,147 @@
-# GestãoIoT — LP II
-API REST adaptada da Agenda de sala (Java 17, Spring Boot 4.1.2, MySQL, Lombok, JPA).
-## Executar
-1. Crie o banco `gestao_iot_lp2` no MySQL (`CREATE DATABASE gestao_iot_lp2;`).
-2. Configure DB_USER e DB_PASSWORD ou altere application.properties localmente. Não publique senhas.
-3. Importe como Existing Maven Project no Eclipse e execute GestaoIotApplication (ou `mvnw.cmd spring-boot:run`).
-4. Hibernate cria as tabelas. Se desejar testar relacionamentos, execute os INSERTs de sql/banco.sql depois de iniciar.
-5. Importe insomnia/GestaoIoT.json. Cadastre, liste, confira os IDs e ajuste as variáveis do ambiente antes de alterar/remover. Os exemplos de cadastro não exigem referências; acrescente idFabricante e idUnidadeMedida (sensor) com IDs existentes para testá-las.
-## Escopo
-CRUDs Sensor, Atuador e Componente; Fabricante e UnidadeMedida são entidades auxiliares sem CRUD. Sensor e Atuador usam exclusão lógica como na Agenda; Componente usa exclusão física porque o DER original não contém ativo. PUT parcial, valores nulos não modificam campos nem removem relacionamentos. GET paginado. As operações de escrita retornam 200 no padrão da Agenda. Banco separado para não alterar o projeto original.
-## Validação
-Nome e tipo obrigatórios, estoque obrigatório e não negativo, tamanhos máximos, IDs positivos, referências existentes e faixa mínima/máxima coerente. Teste também ID inexistente e atualização parcial.
-## Diagramas
-Arquivos Mermaid em diagramas/ (renderizados pelo GitHub). DER representa o recorte de cinco tabelas, não o sistema completo. UML de domínio.
-## Status
-Código gerado a partir dos arquivos fornecidos, ainda não compilado nem testado contra MySQL ou Insomnia. Verifique a resolução das dependências Maven da versão usada em sala.
+# GestãoIoT - LP2
 
+## Sobre o projeto
+
+O GestãoIoT é uma API REST desenvolvida como trabalho prático da disciplina de Linguagem de Programação II do curso de Bacharelado em Ciência da Computação do IFSULDEMINAS - Campus Muzambinho.
+
+O sistema tem como objetivo auxiliar no gerenciamento de sensores, atuadores e componentes eletrônicos utilizados em projetos de Internet das Coisas (IoT).
+
+## Funcionalidades
+
+- Cadastro de equipamentos.
+- Listagem de registros com paginação.
+- Atualização de informações.
+- Exclusão de registros.
+- Controle de quantidade em estoque.
+- Validação dos dados recebidos.
+- Persistência de dados no MySQL.
+
+## Tecnologias utilizadas
+
+- Java 17
+- Spring Boot
+- Spring Data JPA
+- Hibernate
+- Lombok
+- Jakarta Validation
+- MySQL
+- Maven
+- Insomnia
+- Eclipse IDE
+- MySQL Workbench
+- Visual Paradigm
+
+## Entidades
+
+O sistema possui três entidades principais:
+
+### Sensor
+
+- ID
+- Nome
+- Tipo de sensor
+- Fabricante
+- Unidade de medida
+- Quantidade em estoque
+- Ativo
+
+### Atuador
+
+- ID
+- Nome
+- Tipo de atuador
+- Fabricante
+- Estado atual
+- Quantidade em estoque
+- Ativo
+
+### Componente
+
+- ID
+- Nome
+- Tipo
+- Fabricante
+- Modelo
+- Quantidade em estoque
+
+## Endpoints da API
+
+| Método | Endpoint | Operação |
+|--------|----------|----------|
+| POST | /sensor | Cadastrar sensor |
+| GET | /sensor | Listar sensores |
+| PUT | /sensor | Atualizar sensor |
+| DELETE | /sensor/{id} | Excluir sensor |
+| POST | /atuador | Cadastrar atuador |
+| GET | /atuador | Listar atuadores |
+| PUT | /atuador | Atualizar atuador |
+| DELETE | /atuador/{id} | Excluir atuador |
+| POST | /componente | Cadastrar componente |
+| GET | /componente | Listar componentes |
+| PUT | /componente | Atualizar componente |
+| DELETE | /componente/{id} | Excluir componente |
+
+## Estrutura do projeto
+
+O projeto segue a estrutura apresentada durante a disciplina, utilizando:
+
+- **Entity:** representação das entidades do banco de dados.
+- **Repository:** acesso e manipulação dos registros.
+- **Controller:** gerenciamento das requisições HTTP.
+- **DTO:** transferência e validação dos dados de cadastro, alteração e listagem.
+
+## Como executar
+
+### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/lucasm-araujo/GestaoIoT-LP2.git
+```
+
+### 2. Criar o banco de dados
+
+```sql
+CREATE DATABASE gestao_iot_lp2;
+```
+
+### 3. Configurar a conexão
+
+Configure as credenciais do MySQL por meio das variáveis de ambiente DB_USER e DB_PASSWORD, conforme definido no arquivo application.properties.
+
+### 4. Executar a aplicação
+
+Importe o projeto como um projeto Maven no Eclipse e execute a classe GestaoIotApplication.java.
+
+As tabelas serão criadas automaticamente pelo Hibernate.
+
+A API estará disponível em:
+
+```
+http://localhost:8081
+```
+
+## Diagramas
+
+Os diagramas desenvolvidos para o trabalho estão disponíveis na pasta [diagramas](./diagramas).
+
+- Diagrama Entidade-Relacionamento (DER).
+- Diagrama de Classes UML.
+
+## Testes da API
+
+As requisições utilizadas para testar os CRUDs estão disponíveis na pasta [insomnia](./insomnia).
+
+Para realizar os testes, importe o arquivo YAML no Insomnia e execute as requisições com a aplicação em funcionamento.
+
+## Informações acadêmicas
+
+- Instituição: IFSULDEMINAS - Campus Muzambinho
+- Curso: Bacharelado em Ciência da Computação
+- Disciplina: Linguagem de Programação II
+- Ano: 2026
+
+## Autor
+
+Lucas Mendes Araújo
+
+[GitHub](https://github.com/lucasm-araujo)
