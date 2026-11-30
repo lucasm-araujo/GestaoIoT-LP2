@@ -1,0 +1,340 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: GestaoIOT
+meta:
+  id: wrk_99b24257d7d74a69aa74dbf9a87d8652
+  created: 1796052811321
+  modified: 1796059514893
+  description: ""
+collection:
+  - name: Sensor
+    meta:
+      id: fld_72f9f16ade314aedb0be82e63268f610
+      created: 1796053001149
+      modified: 1796053001149
+      sortKey: -1796053001149
+      description: ""
+    children:
+      - url: http://localhost:8081/sensor
+        name: Adicionar Sensor
+        meta:
+          id: req_cf8f734170e246e1b741dc8ae150290a
+          created: 1796052811440
+          modified: 1796058166466
+          isPrivate: false
+          description: ""
+          sortKey: -1796053006698
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "nome": "HC-SR04",
+                "tipoSensor": "Distância",
+                "fabricante": "ElecFreaks",
+                "unidadeMedida": "cm",
+                "quantidadeEstoque": 8
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/sensor
+        name: Listar Sensor
+        meta:
+          id: req_0f5b0d32c7984ab5acc5c59761d3e92e
+          created: 1796052957958
+          modified: 1796053006849
+          isPrivate: false
+          description: ""
+          sortKey: -1796053006798
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/sensor
+        name: Editar Sensor
+        meta:
+          id: req_56ce946dcb784c58a4e66ac49aa2b1ef
+          created: 1796053044505
+          modified: 1796058293030
+          isPrivate: false
+          description: ""
+          sortKey: -1796053044505
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	  "id": 2,
+                "nome": "DHT22 ATUALIZADO",
+                "tipoSensor": "Temperatura",
+                "fabricante": "Aosong",
+                "unidadeMedida": "°C",
+                "quantidadeEstoque": 10
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/sensor/4
+        name: Deletar Sensor
+        meta:
+          id: req_91b121c8d0da4d9aa8a69aa75577878b
+          created: 1796053079872
+          modified: 1796058439121
+          isPrivate: false
+          description: ""
+          sortKey: -1796053079872
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Atuador
+    meta:
+      id: fld_a4b239660a45446eafa37b15d516211e
+      created: 1796053017257
+      modified: 1796053017257
+      sortKey: -1796053017257
+      description: ""
+    children:
+      - url: http://localhost:8081/atuador
+        name: Adicionar Atuador
+        meta:
+          id: req_ea74f699c51649568362c1b8e1550fed
+          created: 1796053256962
+          modified: 1796058503822
+          isPrivate: false
+          description: ""
+          sortKey: -1796053256962
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "nome": "Buzzer",
+                "tipoAtuador": "Sonoro",
+                "fabricante": "Murata",
+                "estadoAtual": "Desligado",
+                "quantidadeEstoque": 20
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/atuador
+        name: Listar Atuador
+        meta:
+          id: req_8b453649b0d44e6aa40c90e67ab1bf01
+          created: 1796053329290
+          modified: 1796053386787
+          isPrivate: false
+          description: ""
+          sortKey: -1796053329290
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/atuador
+        name: Editar Atuador
+        meta:
+          id: req_c87852e18adc46e4bf5b6e22d0a7ed0c
+          created: 1796053339986
+          modified: 1796058541293
+          isPrivate: false
+          description: ""
+          sortKey: -1796053339986
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "id": 2,
+            	  "nome": "Relé - Atualizado",
+                "quantidadeEstoque": 25
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/atuador/1
+        name: Deletar Atuador
+        meta:
+          id: req_480ef000a69e47bdb97b8f7bdc54686c
+          created: 1796053396221
+          modified: 1796053496930
+          isPrivate: false
+          description: ""
+          sortKey: -1796053396221
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Componente
+    meta:
+      id: fld_df362a1a6ffc4d049f9befece5a1e36e
+      created: 1796053028181
+      modified: 1796053028181
+      sortKey: -1796053028181
+      description: ""
+    children:
+      - url: http://localhost:8081/componente
+        name: Adicionar Componente
+        meta:
+          id: req_ad3012a7b9ab4eaf91d6dac5d5b1aa29
+          created: 1796053508205
+          modified: 1796058657134
+          isPrivate: false
+          description: ""
+          sortKey: -1796053508205
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+                "nome": "Display OLED",
+                "tipo": "Display",
+                "fabricante": "Adafruit",
+                "modelo": "SSD1306",
+                "quantidadeEstoque": 3
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/componente
+        name: Editar Componente
+        meta:
+          id: req_c9d46659c68f427a9f124e687a24d531
+          created: 1796053556967
+          modified: 1796058697094
+          isPrivate: false
+          description: ""
+          sortKey: -1796053556967
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            		"id": 2, 
+                "nome": "ESP32 - ATUALIZADO",
+                "tipo": "Microcontrolador",
+                "fabricante": "Espressif",
+                "modelo": "ESP32-WROOM-32",
+                "quantidadeEstoque": 15
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/componente
+        name: Listar Componente
+        meta:
+          id: req_9a23ffba1bf74ff7b978bc3bf33d7a27
+          created: 1796053598081
+          modified: 1796053611669
+          isPrivate: false
+          description: ""
+          sortKey: -1796053598081
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8081/componente/4
+        name: Deletar Componente
+        meta:
+          id: req_2c04b79e948a437185de08cd34586dee
+          created: 1796053614368
+          modified: 1796058722757
+          isPrivate: false
+          description: ""
+          sortKey: -1796053614368
+        method: DELETE
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_ae711e3355ad873d7ebceb66fab18ac5e55fabda
+    created: 1796052811330
+    modified: 1796052811330
+environments:
+  name: Base Environment
+  meta:
+    id: env_ae711e3355ad873d7ebceb66fab18ac5e55fabda
+    created: 1796052811326
+    modified: 1796052811326
+    isPrivate: false
